@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualisasi Selection Sort</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+        }
+        h2 { color: #333; }
+        .container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .box {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+        /* Penanda elemen yang sudah urut */
+        .sorted {
+            background-color: #2ecc71;
+            border-color: #27ae60;
+            color: white;
+        }
+        /* Penanda elemen terkecil yang sedang dicari */
+        .min {
+            background-color: #e74c3c;
+            border-color: #c0392b;
+            color: white;
+            transform: scale(1.1);
+        }
+        .description {
+            margin-top: 30px;
+            max-width: 500px;
+            text-align: center;
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Visualisasi Logika Selection Sort</h2>
+
+    <div class="container">
+        <!-- Angka yang sudah urut -->
+        <div class="box sorted">10</div>
+        <div class="box sorted">13</div>
+        <!-- Angka yang sedang dibandingkan -->
+        <div class="box min">14</div> 
+        <!-- Sisa tumpukan -->
+        <div class="box">37</div>
+        <div class="box">29</div>
+    </div>
+
+    <div class="description">
+        <p>Kotak <strong>Hijau</strong> adalah barang yang sudah "dibeli" (urut).<br>
+        Kotak <strong>Merah</strong> adalah harga termurah yang ditemukan saat ini di tumpukan sisanya.</p>
+    </div>
+
+</body>
+</html>

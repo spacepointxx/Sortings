@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Binary Search Grid View</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --panel-bg: #1e293b;
+            --primary: #38bdf8;
+            --highlight-mid: #fbbf24;
+            --highlight-range: #8b5cf6;
+            --eliminated: #334155;
+            --found: #22c55e;
+            --text: #f1f5f9;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .dashboard {
+            width: 90%;
+            max-width: 400px; /* Dibuat lebih ramping agar 4x4 terlihat pas */
+            background: var(--panel-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        #container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* Grid 4 kolom */
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .box {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .console {
+            background: #000;
+            color: #10b981;
+            padding: 15px;
+            height: 100px;
+            overflow-y: auto;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .controls { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+        input { background: #334155; border: none; padding: 10px; color: white; border-radius: 6px; }
+        button { background: var(--primary); border: none; padding: 10px; color: var(--bg-dark); font-weight: bold; border-radius: 6px; cursor: pointer; }
+        button:disabled { background: #475569; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard">
+        <h1>Binary Search (1-16)</h1>
+        <div id="container"></div>
+        <div id="log" class="console">System: Input angka (1-16) dan mulai pencarian.</div>
+        <div class="controls">
+            <input type="number" id="targetInput" placeholder="Cari angka (1-16)...">
+            <button onclick="initSearch()">Mulai Cari</button>
+            <button id="btnStep" onclick="nextStep()" disabled>Next Step</button>
+            <button onclick="resetArray()" style="background:#64748b;">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById("container");
+        const log = document.getElementById("log");
+        let array = [], low = 0, high = 0, mid = 0, target = 0, found = false;
+
+        function addLog(msg) {
+            log.innerHTML += `<div>> ${msg}</div>`;
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function resetArray() {
+            container.innerHTML = "";
+            log.innerHTML = "System: Array direset (1-16).";
+            array = [];
+            document.getElementById("btnStep").disabled = true;
+            
+            // Membuat array 1 sampai 16
+            for (let n = 1; n <= 16; n++) {
+                array.push(n);
+                const box = document.createElement("div");
+                box.classList.add("box");
+                box.innerText = n;
+                box.id = `box-${n-1}`;
+                container.appendChild(box);
+            }
+        }
+
+        function initSearch() {
+            target = parseInt(document.getElementById("targetInput").value);
+            if (target < 1 || target > 16 || isNaN(target)) { alert("Masukkan angka antara 1-16!"); return; }
+            low = 0; high = array.length - 1; found = false;
+            log.innerHTML = `System: Mencari angka ${target}...`;
+            document.getElementById("btnStep").disabled = false;
+            updateStyles();
+        }
+
+        function updateStyles() {
+            for (let k = 0; k < array.length; k++) {
+                const box = document.getElementById(`box-${k}`);
+                if (found && k === mid) box.style.backgroundColor = "var(--found)";
+                else if (k === mid && !found) box.style.backgroundColor = "var(--highlight-mid)";
+                else if (k >= low && k <= high) box.style.backgroundColor = "var(--highlight-range)";
+                else box.style.backgroundColor = "var(--eliminated)";
+            }
+        }
+
+        function nextStep() {
+            if (low > high) {
+                addLog("Result: Angka tidak ditemukan.");
+                document.getElementById("btnStep").disabled = true;
+                return;
+            }
+
+            mid = Math.floor((low + high) / 2);
+            updateStyles();
+            
+            addLog(`Cek indeks ${mid} (nilai ${array[mid]})`);
+
+            if (array[mid] === target) {
+                addLog(`DITEMUKAN di indeks ${mid}!`);
+                found = true;
+                updateStyles();
+                document.getElementById("btnStep").disabled = true;
+            } else if (array[mid] < target) {
+                addLog(`${array[mid]} < ${target}. Geser ke kanan.`);
+                low = mid + 1;
+            } else {
+                addLog(`${array[mid]} > ${target}. Geser ke kiri.`);
+                high = mid - 1;
+            }
+        }
+
+        resetArray();
+    </script>
+</body>
+</html>
